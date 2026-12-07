@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-delta-orange: #F58220;
+  --color-delta-orange-hover: #DC6E10;
+  --color-delta-red: #C51E27;
+  --color-delta-charcoal: #333333;
+  --color-delta-silver: #808080;
+  --color-delta-canvas: #F5F6F8;
+  --color-delta-line: #E4E6EA;
+  --color-delta-line-strong: #CFD3DA;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: #333333;
+    background-color: #F5F6F8;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.delta-gradient-brand {
+  background: linear-gradient(135deg, #F58220 0%, #C51E27 100%);
+}
+
+.delta-gradient-brand-hover:hover {
+  background: linear-gradient(135deg, #E27212 0%, #B01820 100%);
+}
+
+.delta-gradient-metal {
+  background: linear-gradient(135deg, #333333 0%, #5C5C5C 52%, #808080 100%);
+}
+
+.delta-text-gradient {
+  background: linear-gradient(135deg, #C51E27 0%, #F58220 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Refined quiet scrollbars for dense data tables and boards */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D0D4DC;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #808080;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
